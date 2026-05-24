@@ -1,0 +1,43 @@
+# -----------------------------------------------------------------------------
+# Terraform Ignore Rules
+# -----------------------------------------------------------------------------
+
+# Ignorar la carpeta local .terraform (contiene los binarios pesados de los providers)
+**/.terraform/*
+
+# Ignorar archivos de estado local (pueden contener información sensible o secretos en texto plano)
+*.tfstate
+*.tfstate.*
+
+# Ignorar archivos de logs en caso de que Terraform falle
+crash.log
+crash.*.log
+
+# Ignorar archivos de variables que puedan contener credenciales (excepto los de ejemplo)
+*.tfvars
+*.tfvars.json
+!example.tfvars
+
+# Ignorar archivos de anulación locales (usados temporalmente por desarrolladores)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignorar archivos generados por `terraform plan -out=...`
+*tfplan*
+*.plan
+
+# Ignorar la configuración CLI de Terraform
+.terraformrc
+terraform.rc
+
+# Ignorar el archivo de bloqueo de dependencias (Opcional: en desarrollo de módulos se suele ignorar)
+.terraform.lock.hcl
+
+# -----------------------------------------------------------------------------
+# OS & Editor Ignore Rules
+# -----------------------------------------------------------------------------
+.DS_Store
+.vscode/
+*.swp
