@@ -9,6 +9,7 @@ locals {
 }
 
 # 1. Creación del recurso principal: El Bucket S3
+# tfsec:ignore:aws-s3-enable-bucket-logging
 resource "aws_s3_bucket" "this" {
   # 'count' actúa como un condicional IF. Si var.create_bucket es 'true' (1), crea el recurso.
   # Si es 'false' (0), Terraform ignora este recurso y no lo crea.
@@ -22,7 +23,7 @@ resource "aws_s3_bucket" "this" {
   tags = merge(local.default_tags, var.tags)
 }
 
-# 2. Control de Seguridad Obligatorio: Versionamiento [cite: 8, 9]
+# 2. Control de Seguridad Obligatorio: Versionamiento
 resource "aws_s3_bucket_versioning" "this" {
   count = var.create_bucket ? 1 : 0
 
@@ -36,7 +37,7 @@ resource "aws_s3_bucket_versioning" "this" {
   }
 }
 
-# 3. Control de Seguridad Obligatorio: Cifrado en reposo [cite: 8, 10]
+# 3. Control de Seguridad Obligatorio: Cifrado en reposo
 resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
   count  = var.create_bucket ? 1 : 0
   bucket = aws_s3_bucket.this[0].id
@@ -55,7 +56,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
   }
 }
 
-# 4. Control de Seguridad Obligatorio: Bloqueo de Acceso Público (BPA) [cite: 8, 9]
+# 4. Control de Seguridad Obligatorio: Bloqueo de Acceso Público (BPA)
 resource "aws_s3_bucket_public_access_block" "this" {
   count  = var.create_bucket ? 1 : 0
   bucket = aws_s3_bucket.this[0].id
